@@ -5,15 +5,15 @@ A helper library link runtime type check to static flow check.
 
 Assume you have a resolver, which the passed args is out of static type check. 
 ```
-const resolver = (src:any) => {
+const your_resolver = (src) => {
   // .... doing something
   return src;
 });
 ```
 to check it,just wrap it by `check functions`.<br/>
-like: `sourceCheck(sourceCaster, checkedResolver)` .`checkedResolver` is your old resolver .And `sourceCaster` is a type caster(which  do dynamic check for args,and link them to flow type.)
+like: `sourceCheck(sourceCaster, resolverToCheck)` .`resolverToCheck` is your old resolver .And `sourceCaster` is a type caster(which  do dynamic check for args,and link them to flow type.)
 ```
-const resolver = sourceCheck(
+const dynamicResolver = sourceCheck(
 (src) => ({
   mail:pro.isString.isEmail(src.mail) // check src.mail .
 }), (src) => {
@@ -31,7 +31,20 @@ function test() {
     age:28,
     mail:'xx@mail.com'// will pass, and 'xx@mail' will throw a error.
   };
-  const rt = resolver(user, {}, {}, ({}:any));
+  const data = user;
+  const rt = dynamicResolver(data, {}, {}, ({}:any));
   return rt;
 }
 ```
+no matter what type the passed in data is, the `sourceCheck` will always guaranteed the resolver receive the right data, or will throw a error to point the passed in data is wrong type.
+And also `sourceCheck` marked the dynamic check to Flow,So if you use `sourceCheck` check the args,Flow will receive the type which you ensure must be.
+![](https://github.com/iamchenxin/flow-dynamic/blob/master/docs/pics/how2.png)
+As you can see,The checked `src` passed into resolver, will always corresponding with the `sourceCaster`.
+```
+    const unknown:any = user;
+    const rt = resolver( unknown, {}, {}, ({}:any));
+```
+```
+    const rt = resolver( null, {}, {}, ({}:any));
+```
+
