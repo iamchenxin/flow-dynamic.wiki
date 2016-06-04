@@ -36,15 +36,16 @@ function test() {
   return rt;
 }
 ```
+if we passed some data in, the `resolver` will also receive a Flow typed checked {mail:string}
+![](https://github.com/iamchenxin/flow-dynamic/blob/master/docs/pics/how2.png)<br/>
 no matter what type the passed in data is, the `sourceCheck` will always guaranteed the resolver receive the right data, or will throw a error to point the passed in data is wrong type.
 And also `sourceCheck` marked the dynamic check to Flow,So if you use `sourceCheck` check the args,Flow will receive the type which you ensure must be.
-![](https://github.com/iamchenxin/flow-dynamic/blob/master/docs/pics/how2.png)
+
 As you can see,The checked `src` passed into resolver, will always corresponding with the `sourceCaster`.
 ```
     const unknown:any = user;
-    const rt = resolver( unknown, {}, {}, ({}:any));
+    const rt = resolver( unknown, {}, {}, ({}:any)); //will receive a {mail:string}
 ```
 ```
-    const rt = resolver( null, {}, {}, ({}:any));
+    const rt = resolver( null, {}, {}, ({}:any)); // will failed
 ```
-
