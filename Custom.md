@@ -1,5 +1,6 @@
 # How to write custom validator.
 assume you want to valid some name:
+```
 // custom caster .
 function isTom(v:mixed):string {
   const str = isString(v); // appropriate parent type, Tom's name should be string
@@ -9,3 +10,4 @@ function isTom(v:mixed):string {
     throw new Error('is not Tom'); // check failed -> throw
   }
 }
+```
